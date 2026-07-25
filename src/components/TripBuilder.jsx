@@ -129,17 +129,17 @@ export default function TripBuilder({ onRequestQuote }) {
                 {vibes.map(v => (
                   <div
                     key={v.title}
+                    className="option-card"
                     onClick={() => setSelectedVibe(v.title)}
                     style={{
                       padding: '1.15rem',
                       borderRadius: 'var(--radius-md)',
                       background: selectedVibe === v.title ? 'rgba(251, 191, 36, 0.12)' : 'rgba(255, 255, 255, 0.04)',
                       border: selectedVibe === v.title ? '1px solid #fbbf24' : '1px solid rgba(255, 255, 255, 0.08)',
-                      cursor: 'pointer',
-                      transition: 'all 0.2s ease'
+                      cursor: 'pointer'
                     }}
                   >
-                    <div style={{ fontSize: '1.8rem', marginBottom: '0.4rem' }}>{v.icon}</div>
+                    <div className="icon-pop" style={{ fontSize: '1.8rem', marginBottom: '0.4rem', transition: 'transform 0.3s ease' }}>{v.icon}</div>
                     <div style={{ fontWeight: 700, color: '#fff', fontSize: '1rem', marginBottom: '0.2rem' }}>{v.title}</div>
                     <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{v.desc}</div>
                   </div>
@@ -165,14 +165,14 @@ export default function TripBuilder({ onRequestQuote }) {
                 {regions.map(r => (
                   <div
                     key={r.title}
+                    className="option-card"
                     onClick={() => setSelectedRegion(r.title)}
                     style={{
                       padding: '1.15rem',
                       borderRadius: 'var(--radius-md)',
                       background: selectedRegion === r.title ? 'rgba(20, 184, 166, 0.15)' : 'rgba(255, 255, 255, 0.04)',
                       border: selectedRegion === r.title ? '1px solid var(--accent-teal)' : '1px solid rgba(255, 255, 255, 0.08)',
-                      cursor: 'pointer',
-                      transition: 'all 0.2s ease'
+                      cursor: 'pointer'
                     }}
                   >
                     <div style={{ fontWeight: 700, color: '#fff', fontSize: '0.95rem', marginBottom: '0.2rem' }}>{r.title}</div>
@@ -261,6 +261,7 @@ export default function TripBuilder({ onRequestQuote }) {
                   return (
                     <div
                       key={pref}
+                      className="option-card"
                       onClick={() => togglePref(pref)}
                       style={{
                         display: 'flex',
@@ -270,8 +271,7 @@ export default function TripBuilder({ onRequestQuote }) {
                         borderRadius: 'var(--radius-md)',
                         background: isChecked ? 'rgba(6, 182, 212, 0.15)' : 'rgba(255, 255, 255, 0.04)',
                         border: isChecked ? '1px solid var(--accent-cyan)' : '1px solid rgba(255, 255, 255, 0.08)',
-                        cursor: 'pointer',
-                        transition: 'all 0.2s ease'
+                        cursor: 'pointer'
                       }}
                     >
                       <div style={{

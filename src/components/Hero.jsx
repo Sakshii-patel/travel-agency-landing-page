@@ -75,13 +75,13 @@ export default function Hero({ onOpenBooking, onSearchSubmit }) {
         <div style={{ maxWidth: '800px', marginTop: '3rem' }}>
 
           {/* Badge */}
-          <div className="section-tag" style={{ backdropFilter: 'blur(10px)', background: 'rgba(20, 184, 166, 0.2)' }}>
+          <div className="section-tag anim-float" style={{ backdropFilter: 'blur(10px)', background: 'rgba(20, 184, 166, 0.2)' }}>
             <Sparkles style={{ width: '16px', height: '16px' }} />
             The Pinnacle of Bespoke Travel
           </div>
 
           {/* Heading */}
-          <h1 style={{
+          <h1 className="anim-fade-up" style={{
             fontSize: 'clamp(2.5rem, 5.5vw, 3.6rem)',
             fontWeight: 800,
             lineHeight: 1.1,
@@ -94,7 +94,7 @@ export default function Hero({ onOpenBooking, onSearchSubmit }) {
             <span className="gradient-text">Crafted Without Compromise.</span>
           </h1>
 
-          <p style={{
+          <p className="anim-fade-up anim-delay-1" style={{
             fontSize: 'clamp(1.05rem, 1.8vw, 1.3rem)',
             color: 'rgba(255, 255, 255, 0.85)',
             marginBottom: '2.5rem',
@@ -104,7 +104,7 @@ export default function Hero({ onOpenBooking, onSearchSubmit }) {
             Curated private jet charters, remote overwater sanctuaries, and tailormade expeditions designed by world-renowned travel concierges.
           </p>
 
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'center' }}>
+          <div className="anim-fade-up anim-delay-2" style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'center' }}>
             <a href="#trip-builder" className="btn btn-gold">
               <Sparkles style={{ width: '18px', height: '18px' }} />
               Launch Custom Trip Builder
@@ -116,7 +116,7 @@ export default function Hero({ onOpenBooking, onSearchSubmit }) {
           </div>
 
           {/* Search Bar Widget */}
-          <div className="glass-panel" style={{
+          <div className="glass-panel anim-fade-up anim-delay-3" style={{
             padding: '1.25rem',
             borderRadius: 'var(--radius-lg)',
             marginTop: '3rem',
