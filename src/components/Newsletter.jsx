@@ -16,7 +16,7 @@ export default function Newsletter() {
     <section className="section-padding" style={{ position: 'relative', overflow: 'hidden' }}>
       <div className="container">
         
-        <div className="glass-panel" style={{
+        <div className="glass-panel newsletter-card" style={{
           padding: '4rem 2rem',
           borderRadius: 'var(--radius-lg)',
           textAlign: 'center',
@@ -41,7 +41,7 @@ export default function Newsletter() {
             </p>
 
             {!joined ? (
-              <form onSubmit={handleSubscribe} style={{ display: 'flex', gap: '0.75rem', maxWidth: '500px', margin: '0 auto' }}>
+              <form onSubmit={handleSubscribe} className="newsletter-form" style={{ display: 'flex', gap: '0.75rem', maxWidth: '500px', margin: '0 auto' }}>
                 <input
                   type="email"
                   placeholder="Enter your email address..."
@@ -50,6 +50,7 @@ export default function Newsletter() {
                   onChange={(e) => setEmail(e.target.value)}
                   style={{
                     flexGrow: 1,
+                    minWidth: 0,
                     padding: '0.9rem 1.25rem',
                     borderRadius: 'var(--radius-full)',
                     background: 'rgba(255, 255, 255, 0.08)',
@@ -79,6 +80,26 @@ export default function Newsletter() {
         </div>
 
       </div>
+
+      <style>{`
+        @media (max-width: 640px) {
+          .newsletter-card {
+            padding: 2.5rem 1.25rem !important;
+          }
+          .newsletter-form {
+            flex-direction: column !important;
+            width: 100% !important;
+          }
+          .newsletter-form input {
+            width: 100% !important;
+            text-align: center !important;
+          }
+          .newsletter-form button {
+            width: 100% !important;
+            justify-content: center !important;
+          }
+        }
+      `}</style>
     </section>
   );
 }

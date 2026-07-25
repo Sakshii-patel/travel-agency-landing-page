@@ -214,7 +214,7 @@ export default function Hero({ onOpenBooking, onSearchSubmit }) {
           paddingTop: '2rem'
         }}>
           {METRICS.map(m => (
-            <div key={m.label} style={{ background: 'rgba(15, 23, 42, 0.5)', padding: '1rem 1.25rem', borderRadius: 'var(--radius-md)', border: '1px solid rgba(255, 255, 255, 0.05)' }}>
+            <div key={m.label} style={{ background: 'rgba(15, 23, 42, 0.5)', padding: '1.25rem 1rem', borderRadius: 'var(--radius-md)', border: '1px solid rgba(255, 255, 255, 0.05)', textAlign: 'center' }}>
               <div style={{ fontSize: '1.75rem', fontWeight: 800, color: 'var(--accent-teal)', fontFamily: 'var(--font-heading)' }}>
                 {m.value}
               </div>
