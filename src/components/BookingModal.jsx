@@ -80,7 +80,7 @@ export default function BookingModal({ isOpen, onClose, initialItem }) {
         </div>
 
         {/* Content */}
-        <div style={{ padding: '2rem' }}>
+        <div className="booking-modal-body" style={{ padding: '2rem' }}>
           {!isSuccess ? (
             <form onSubmit={handleBookingSubmit}>
               
@@ -125,7 +125,7 @@ export default function BookingModal({ isOpen, onClose, initialItem }) {
               </div>
 
               {/* Grid: Date & Guests */}
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.25rem', marginBottom: '1.25rem' }}>
+              <div className="booking-modal-grid-2" style={{ marginBottom: '1.25rem' }}>
                 <div style={{ minWidth: 0 }}>
                   <label style={{ display: 'block', fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '0.4rem', fontWeight: 600 }}>
                     Target Departure Date
@@ -180,7 +180,7 @@ export default function BookingModal({ isOpen, onClose, initialItem }) {
                   Enhance Your Journey (Bespoke Add-ons)
                 </label>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
+                <div className="booking-modal-addons-grid">
                   <label style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', padding: '0.65rem 0.85rem', background: 'rgba(255,255,255,0.03)', borderRadius: 'var(--radius-sm)', border: '1px solid rgba(255,255,255,0.06)', cursor: 'pointer', fontSize: '0.85rem', color: '#fff' }}>
                     <input
                       type="checkbox"
@@ -220,14 +220,14 @@ export default function BookingModal({ isOpen, onClose, initialItem }) {
               </div>
 
               {/* Personal Details */}
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1.5rem' }}>
+              <div className="booking-modal-grid-2" style={{ marginBottom: '1.5rem' }}>
                 <input
                   type="text"
                   placeholder="Full Name *"
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  style={{ padding: '0.8rem 1rem', borderRadius: 'var(--radius-md)', background: 'rgba(255, 255, 255, 0.06)', border: '1px solid var(--border-glass)', color: '#fff', outline: 'none' }}
+                  style={{ width: '100%', padding: '0.8rem 1rem', borderRadius: 'var(--radius-md)', background: 'rgba(255, 255, 255, 0.06)', border: '1px solid var(--border-glass)', color: '#fff', outline: 'none', fontSize: '0.9rem' }}
                 />
                 <input
                   type="email"
@@ -235,7 +235,7 @@ export default function BookingModal({ isOpen, onClose, initialItem }) {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  style={{ padding: '0.8rem 1rem', borderRadius: 'var(--radius-md)', background: 'rgba(255, 255, 255, 0.06)', border: '1px solid var(--border-glass)', color: '#fff', outline: 'none' }}
+                  style={{ width: '100%', padding: '0.8rem 1rem', borderRadius: 'var(--radius-md)', background: 'rgba(255, 255, 255, 0.06)', border: '1px solid var(--border-glass)', color: '#fff', outline: 'none', fontSize: '0.9rem' }}
                 />
               </div>
 
@@ -248,7 +248,9 @@ export default function BookingModal({ isOpen, onClose, initialItem }) {
                 marginBottom: '1.5rem',
                 display: 'flex',
                 alignItems: 'center',
-                justifyContent: 'space-between'
+                justifyContent: 'space-between',
+                flexWrap: 'wrap',
+                gap: '0.75rem'
               }}>
                 <div>
                   <span style={{ fontSize: '0.75rem', color: 'var(--accent-teal)', textTransform: 'uppercase', fontWeight: 700 }}>Total Estimated Investment</span>
@@ -283,6 +285,29 @@ export default function BookingModal({ isOpen, onClose, initialItem }) {
             </div>
           )}
         </div>
+
+        <style>{`
+          .booking-modal-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+          }
+          .booking-modal-addons-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+          }
+          @media (max-width: 600px) {
+            .booking-modal-body {
+              padding: 1.25rem !important;
+            }
+            .booking-modal-grid-2,
+            .booking-modal-addons-grid {
+              grid-template-columns: 1fr !important;
+              gap: 0.85rem !important;
+            }
+          }
+        `}</style>
 
       </div>
     </div>

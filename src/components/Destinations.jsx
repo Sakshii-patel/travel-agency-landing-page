@@ -1,15 +1,25 @@
-import React, { useState } from 'react';
-import { Star, Heart, MapPin, Calendar, Clock, ChevronRight, Check, Compass, Sparkles } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { Star, Heart, MapPin, Calendar, Clock, ChevronRight, Check, Compass, Sparkles, X } from 'lucide-react';
 import { DESTINATIONS } from '../data/travelData';
 
-export default function Destinations({ onSelectDestination, onBookDestination, searchFilter, categoryFilter }) {
-  const [selectedCategory, setSelectedCategory] = useState('All');
-  const [searchQuery, setSearchQuery] = useState('');
+export default function Destinations({ onSelectDestination, onBookDestination, searchFilter = '', categoryFilter = 'All' }) {
+  const [selectedCategory, setSelectedCategory] = useState(categoryFilter);
+  const [searchQuery, setSearchQuery] = useState(searchFilter);
   const [favorites, setFavorites] = useState({});
 
-  const categories = ['All', 'Tropical Islands', 'Alpine Escapes', 'Cultural Heritage', 'Safari & Wildlife'];
+  useEffect(() => {
+    if (categoryFilter !== undefined) {
+      setSelectedCategory(categoryFilter);
+    }
+  }, [categoryFilter]);
 
-  const activeCategory = categoryFilter || selectedCategory;
+  useEffect(() => {
+    if (searchFilter !== undefined) {
+      setSearchQuery(searchFilter);
+    }
+  }, [searchFilter]);
+
+  const categories = ['All', 'Tropical Islands', 'Alpine Escapes', 'Cultural Heritage', 'Safari & Wildlife'];
 
   const toggleFavorite = (id, e) => {
     e.stopPropagation();
@@ -17,12 +27,15 @@ export default function Destinations({ onSelectDestination, onBookDestination, s
   };
 
   const filteredDestinations = DESTINATIONS.filter(item => {
-    const matchesCategory = activeCategory === 'All' || item.category === activeCategory;
-    const effectiveQuery = searchFilter || searchQuery;
-    const matchesQuery = !effectiveQuery ||
-      item.title.toLowerCase().includes(effectiveQuery.toLowerCase()) ||
-      item.country.toLowerCase().includes(effectiveQuery.toLowerCase()) ||
-      item.category.toLowerCase().includes(effectiveQuery.toLowerCase());
+    const matchesCategory = selectedCategory === 'All' || item.category === selectedCategory;
+    const query = searchQuery.trim().toLowerCase();
+    const matchesQuery = !query ||
+      item.title.toLowerCase().includes(query) ||
+      item.country.toLowerCase().includes(query) ||
+      item.region.toLowerCase().includes(query) ||
+      item.category.toLowerCase().includes(query) ||
+      (item.description && item.description.toLowerCase().includes(query)) ||
+      (item.highlights && item.highlights.some(h => h.toLowerCase().includes(query)));
     return matchesCategory && matchesQuery;
   });
 
@@ -46,7 +59,7 @@ export default function Destinations({ onSelectDestination, onBookDestination, s
         </div>
 
         {/* Filters & Search */}
-        <div style={{
+        <div className="destinations-filter-wrapper" style={{
           display: 'flex',
           flexWrap: 'wrap',
           alignItems: 'center',
@@ -66,9 +79,9 @@ export default function Destinations({ onSelectDestination, onBookDestination, s
                 style={{
                   padding: '0.6rem 1.25rem',
                   borderRadius: 'var(--radius-full)',
-                  border: activeCategory === cat ? '1px solid var(--accent-teal)' : '1px solid var(--border-glass)',
-                  background: activeCategory === cat ? 'rgba(20, 184, 166, 0.18)' : 'rgba(255, 255, 255, 0.04)',
-                  color: activeCategory === cat ? 'var(--accent-teal)' : 'var(--text-muted)',
+                  border: selectedCategory === cat ? '1px solid var(--accent-teal)' : '1px solid var(--border-glass)',
+                  background: selectedCategory === cat ? 'rgba(20, 184, 166, 0.18)' : 'rgba(255, 255, 255, 0.04)',
+                  color: selectedCategory === cat ? 'var(--accent-teal)' : 'var(--text-muted)',
                   fontSize: '0.88rem',
                   fontWeight: 600,
                   cursor: 'pointer',
@@ -81,7 +94,7 @@ export default function Destinations({ onSelectDestination, onBookDestination, s
           </div>
 
           {/* Local Search Input */}
-          <div style={{ position: 'relative', width: '280px' }}>
+          <div className="destinations-search-box" style={{ position: 'relative', width: '280px' }}>
             <input
               type="text"
               placeholder="Search destination..."
@@ -89,7 +102,7 @@ export default function Destinations({ onSelectDestination, onBookDestination, s
               onChange={(e) => setSearchQuery(e.target.value)}
               style={{
                 width: '100%',
-                padding: '0.65rem 1rem 0.65rem 2.5rem',
+                padding: searchQuery ? '0.65rem 2.2rem 0.65rem 2.5rem' : '0.65rem 1rem 0.65rem 2.5rem',
                 borderRadius: 'var(--radius-full)',
                 background: 'rgba(255, 255, 255, 0.06)',
                 border: '1px solid var(--border-glass)',
@@ -99,15 +112,62 @@ export default function Destinations({ onSelectDestination, onBookDestination, s
               }}
             />
             <Compass style={{ position: 'absolute', left: '0.9rem', top: '50%', transform: 'translateY(-50%)', width: '16px', height: '16px', color: 'var(--text-muted)' }} />
+            {searchQuery && (
+              <button
+                onClick={() => setSearchQuery('')}
+                style={{
+                  position: 'absolute',
+                  right: '0.75rem',
+                  top: '50%',
+                  transform: 'translateY(-50%)',
+                  background: 'transparent',
+                  border: 'none',
+                  color: 'var(--text-muted)',
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  padding: '0.2rem'
+                }}
+                title="Clear search"
+              >
+                <X style={{ width: '14px', height: '14px' }} />
+              </button>
+            )}
           </div>
         </div>
+
+        <style>{`
+          @media (max-width: 768px) {
+            .destinations-filter-wrapper {
+              justify-content: center !important;
+              flex-direction: column !important;
+              align-items: center !important;
+            }
+            .destinations-filter-wrapper .scrollable-tabs {
+              justify-content: center !important;
+              width: 100% !important;
+            }
+            .destinations-search-box {
+              width: 100% !important;
+              max-width: 340px !important;
+            }
+          }
+        `}</style>
 
         {/* Destination Cards Grid */}
         {filteredDestinations.length === 0 ? (
           <div style={{ textAlign: 'center', padding: '4rem 1rem', background: 'rgba(15, 23, 42, 0.4)', borderRadius: 'var(--radius-lg)' }}>
             <Sparkles style={{ width: '40px', height: '40px', color: 'var(--accent-gold)', marginBottom: '1rem' }} />
             <h3 style={{ fontSize: '1.4rem', color: '#fff', marginBottom: '0.5rem' }}>No Escapes Found</h3>
-            <p style={{ color: 'var(--text-muted)' }}>Try adjusting your search criteria or category filter.</p>
+            <p style={{ color: 'var(--text-muted)', marginBottom: '1.5rem' }}>Try adjusting your search criteria or category filter.</p>
+            <button
+              className="btn btn-outline"
+              onClick={() => { setSelectedCategory('All'); setSearchQuery(''); }}
+              style={{ fontSize: '0.88rem', padding: '0.5rem 1.2rem' }}
+            >
+              Reset All Filters
+            </button>
           </div>
         ) : (
           <div className="grid-destinations">

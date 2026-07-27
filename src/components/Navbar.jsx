@@ -109,22 +109,24 @@ export default function Navbar({ onOpenBooking }) {
           background: 'rgba(15, 23, 42, 0.98)',
           backdropFilter: 'blur(24px)',
           borderTop: '1px solid var(--border-glass)',
-          padding: '1.5rem',
+          padding: '1.75rem 1.5rem',
           display: 'flex',
           flexDirection: 'column',
-          gap: '1.2rem',
+          alignItems: 'center',
+          textAlign: 'center',
+          gap: '1.25rem',
           animation: 'slideUp 0.3s ease'
         }}>
-          <a href="#destinations" onClick={(e) => handleNavClick(e, 'destinations')} style={{ color: '#fff', textDecoration: 'none', fontSize: '1.1rem', fontWeight: 600 }}>Destinations</a>
-          <a href="#trip-builder" onClick={(e) => handleNavClick(e, 'trip-builder')} style={{ color: '#fff', textDecoration: 'none', fontSize: '1.1rem', fontWeight: 600 }}>Custom Trip Builder</a>
-          <a href="#packages" onClick={(e) => handleNavClick(e, 'packages')} style={{ color: '#fff', textDecoration: 'none', fontSize: '1.1rem', fontWeight: 600 }}>Curated Packages</a>
-          <a href="#climate" onClick={(e) => handleNavClick(e, 'climate')} style={{ color: '#fff', textDecoration: 'none', fontSize: '1.1rem', fontWeight: 600 }}>Climate Guide</a>
-          <a href="#reviews" onClick={(e) => handleNavClick(e, 'reviews')} style={{ color: '#fff', textDecoration: 'none', fontSize: '1.1rem', fontWeight: 600 }}>Reviews</a>
+          <a href="#destinations" onClick={(e) => handleNavClick(e, 'destinations')} style={{ color: '#fff', textDecoration: 'none', fontSize: '1.15rem', fontWeight: 600, textAlign: 'center', width: '100%' }}>Destinations</a>
+          <a href="#trip-builder" onClick={(e) => handleNavClick(e, 'trip-builder')} style={{ color: '#fff', textDecoration: 'none', fontSize: '1.15rem', fontWeight: 600, textAlign: 'center', width: '100%' }}>Custom Trip Builder</a>
+          <a href="#packages" onClick={(e) => handleNavClick(e, 'packages')} style={{ color: '#fff', textDecoration: 'none', fontSize: '1.15rem', fontWeight: 600, textAlign: 'center', width: '100%' }}>Curated Packages</a>
+          <a href="#climate" onClick={(e) => handleNavClick(e, 'climate')} style={{ color: '#fff', textDecoration: 'none', fontSize: '1.15rem', fontWeight: 600, textAlign: 'center', width: '100%' }}>Climate Guide</a>
+          <a href="#reviews" onClick={(e) => handleNavClick(e, 'reviews')} style={{ color: '#fff', textDecoration: 'none', fontSize: '1.15rem', fontWeight: 600, textAlign: 'center', width: '100%' }}>Reviews</a>
 
-          <div style={{ display: 'flex', gap: '1rem', alignItems: 'center', paddingTop: '1rem', borderTop: '1px solid rgba(255,255,255,0.1)' }}>
+          <div style={{ display: 'flex', gap: '1rem', alignItems: 'center', justifyContent: 'center', width: '100%', paddingTop: '1.25rem', borderTop: '1px solid rgba(255,255,255,0.1)' }}>
             <button
               className="btn btn-primary"
-              style={{ width: '100%', padding: '0.8rem' }}
+              style={{ width: '100%', maxWidth: '320px', padding: '0.85rem' }}
               onClick={() => { setMobileMenuOpen(false); onOpenBooking(); }}
             >
               <PhoneCall style={{ width: '16px', height: '16px' }} />
