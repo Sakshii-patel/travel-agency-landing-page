@@ -60,12 +60,12 @@ export default function DestinationModal({ destination, onClose, onBookNow }) {
         </div>
 
         {/* Modal Body */}
-        <div style={{ padding: '2rem' }}>
+        <div className="destination-modal-body" style={{ padding: '2rem' }}>
           
           {/* Quick Metrics Bar */}
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))',
             gap: '1rem',
             background: 'rgba(255, 255, 255, 0.04)',
             padding: '1rem',
@@ -102,7 +102,7 @@ export default function DestinationModal({ destination, onClose, onBookNow }) {
 
           {/* Key Highlights */}
           <h3 style={{ fontSize: '1.2rem', color: '#fff', marginBottom: '1rem' }}>Bespoke Highlights</h3>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '0.85rem', marginBottom: '2rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '0.85rem', marginBottom: '2rem' }}>
             {destination.highlights.map((h, i) => (
               <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem', background: 'rgba(255, 255, 255, 0.03)', padding: '0.85rem 1rem', borderRadius: 'var(--radius-sm)', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
                 <CheckCircle2 style={{ width: '18px', height: '18px', color: 'var(--accent-teal)', flexShrink: 0, marginTop: '2px' }} />
@@ -130,13 +130,7 @@ export default function DestinationModal({ destination, onClose, onBookNow }) {
           </div>
 
           {/* Footer Action */}
-          <div style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            paddingTop: '1.5rem',
-            borderTop: '1px solid var(--border-glass)'
-          }}>
+          <div className="destination-modal-footer">
             <div>
               <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Package Estimate</span>
               <div style={{ fontSize: '1.8rem', fontWeight: 800, color: '#fff', fontFamily: 'var(--font-heading)' }}>
@@ -144,7 +138,7 @@ export default function DestinationModal({ destination, onClose, onBookNow }) {
               </div>
             </div>
 
-            <div style={{ display: 'flex', gap: '1rem' }}>
+            <div className="destination-modal-actions">
               <button className="btn btn-outline" onClick={onClose}>Close</button>
               <button className="btn btn-primary" onClick={() => { onClose(); onBookNow(destination); }}>
                 <Sparkles style={{ width: '16px', height: '16px' }} />
@@ -154,6 +148,43 @@ export default function DestinationModal({ destination, onClose, onBookNow }) {
           </div>
 
         </div>
+
+        <style>{`
+          .destination-modal-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-glass);
+            gap: 1rem;
+            flex-wrap: wrap;
+          }
+          .destination-modal-actions {
+            display: flex;
+            gap: 0.85rem;
+            align-items: center;
+          }
+          @media (max-width: 640px) {
+            .destination-modal-body {
+              padding: 1.25rem !important;
+            }
+            .destination-modal-footer {
+              flex-direction: column !important;
+              align-items: stretch !important;
+              text-align: center !important;
+              gap: 1.25rem !important;
+            }
+            .destination-modal-actions {
+              flex-direction: column-reverse !important;
+              width: 100% !important;
+              gap: 0.75rem !important;
+            }
+            .destination-modal-actions .btn {
+              width: 100% !important;
+              justify-content: center !important;
+            }
+          }
+        `}</style>
       </div>
     </div>
   );
